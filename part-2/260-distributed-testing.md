@@ -62,21 +62,23 @@ Na potrzeby budowy środowiska do testów rozproszonych k6 będziesz potrzebowa�
 Następnie zainstaluj k6-operator, najłatwiej zrobisz to korzystając z narzędzia helm
 
 ```bash
-helm repo add grafana https://grafana.github.io/helm-charts
 helm repo update
 helm install k6-operator grafana/k6-operator --namespace k6-operator --create-namespace
 ```
 
 > Sprawdź czy jesteś podłączony do klustra komendą `kubectl cluster-info dump`. Jesli nie wykonaj polecenie `aws eks update-kubeconfig --region eu-central-1 --name k6-workshop`
 
+> Jeśli nie dodawałeś do repo grafany wykonaj polecenie `helm repo add grafana https://grafana.github.io/helm-charts`.
+
 ## 2. Parametryzacja testu
 Do przekazania skryptu do PODów wykonujących testy wykorzystamy mechanizm ConfigMap. To jeden z natywnych obiektów w Kubernetes, który umożliwia przechowywanie par klucz-wartość reprezentujących konfigurację aplikacji. Zamiast „twardo kodować” dane konfiguracyjne wewnątrz kontenera, można je oddzielić i wstrzykiwać do aplikacji dynamicznie w czasie uruchamiania lub działania.
 
 
 ```bash
-kubectl create namespace k6-demo
-kubectl create configmap single-test --from-file test\single-test.js -n k6-demo
+kubectl create namespace k6-demo-<imie>
+kubectl create configmap single-test --from-file=test=single-test.js -n k6-demo-<imie>
 ```
+
 Polecenie to spowoduje utworzenie ConfigMap o nazwie single-test. Do tej ConfigMap zostanie dodany plik jako osobne pary klucz-wartość, gdzie:
 * nazwa klucza odpowiada nazwie pliku (bez ścieżki),
 * wartością każdego klucza będzie zawartość danego pliku.
@@ -85,7 +87,7 @@ Możesz sprawdzić jaką wartość ma obiekt configMap lub usunąć ją jeśli c
 
 ```bash
   kubectl describe configmap single-test
-  kubectl delete configmap single-test -n k6-demo
+  kubectl delete configmap single-test -n k6-demo-<imie>
 ```
 
 Jeśli projekt testowy składa się z kilku plików możesz wykorzystać polecenie [Archive](https://grafana.com/docs/k6/latest/reference/archive/) do spakowania skryptów do pliku tar lub wykorzysać np. narzędzie [Rollup]](https://github.com/grafana/k6-rollup-example) do zagregowania potrzebnych skryptów do jednego pliku.
@@ -95,7 +97,7 @@ Jeśli projekt testowy składa się z kilku plików możesz wykorzystać polecen
 Utwórz namespace dla deploymentu
 
 ```bash
-kubectl create namespace k6-demo
+kubectl create namespace k6-demo--<imie>
 
 ```
 ```yaml
@@ -139,21 +141,21 @@ kubectl apply -f k6-test.yaml
 
 Możemy obserwować działające kontenery poleceniem 
 ```bash
-kubectl get jobs -n k6-demo
+kubectl get jobs -n k6-demo-<imie>
 ```
 
 Jeśli zauważysz problemy pomocne w poszukiwaniu przyczyny problemów będą komendy
 
 ```bash
-kubectl get pods -n k6-demo
-kubectl logs k6-sample-initializer-<id>  -n k6-demo -f
+kubectl get pods -n k6-demo-<imie>
+kubectl logs k6-sample-initializer-<id>  -n k6-demo-<imie> -f
 ```
 ### Dodatkowe parametry
 
 Poniższy przykład pokazuje ja możemy przekazać dodatkowe opcje jaki i zmienne środowiskowe potrzebne do wykonania testu oraz importowanie pliku archive
 
 ```
-kubectl create configmap single-test --from-file=archive=archive.tar -n k6-demo
+kubectl create configmap scenarios --from-file=archive.tar -n k6-demo-<imie>
 ```
 
 ```yaml
@@ -161,14 +163,13 @@ apiVersion: k6.io/v1alpha1
 kind: TestRun
 metadata:
   name: k6-sample
-  namespace: k6-demo
 spec:
   parallelism: 2
   separate: false
   script:
     configMap:
-      name: single-test
-      file: archive
+      name: scenarios
+      file: archive.tar
   args:
     - --tag
     - testid=k6-sample
