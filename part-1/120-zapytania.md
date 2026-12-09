@@ -58,28 +58,9 @@ Więcej informacji na temat tego podejścia możesz znaleźć pod linkiem [https
 
 ## Zapytania POST i PUT
 
-Chcąc przesłać dane do serwera, wykorzystujemy metody `POST` lub `PUT`. Jeśli chcemy przesłać obiekt JSON, będziemy musieli go przekonwertować na jego tekstową reprezentację. W JavaScript możemy to zrobić za pomocą funkcji `JSON.stringify()`. Wynikowy tekst załączamy do funkcji wysyłającej zapytanie. Musimy pamiętać też o dodaniu informacji o typie przesyłanych danych. Używamy do tego nagłówka `Content-Type`, który dla danych JSON ustawiamy na wartość `application/json`. Nagłówki oraz inne parametry zapytania dodajemy jako ostatni argument funkcji.
+Chcąc przesłać dane do serwera, wykorzystujemy metody `POST` lub `PUT`.
 
-```javascript
-import http from 'k6/http';
-
-export default function () {
-  const data = { title: 'foo', body: 'bar', userId: 1 };
-  const payload = JSON.stringify(data);
-  const params = { headers: { 'Content-Type': 'application/json' } };
-  const res = http.post('https://httpbin.org/post', payload, params);
-}
-```
-
-Pozostałe parametry zapytań możesz poznać, odwiedzając stronę [https://grafana.com/docs/k6/latest/javascript-api/k6-http/params/](https://grafana.com/docs/k6/latest/javascript-api/k6-http/params/).
-
-## Obsługa często spotykanych typów danych
-
-Mimo że w większości przypadków przesyłamy dane w formacie JSON, czasami będziemy musieli obsłużyć inne typy danych. W tej sekcji omówimy najczęściej spotykane z nich.
-
-### application/x-www-form-urlencoded
-
-Ten typ danych będzie nam potrzebny do symulowania wysyłania danych poprzez standardowy formularz na stronie www. W k6, jeśli nie podamy typu przesyłanych danych, domyślnie zostanie on zakodowany jako `application/x-www-form-urlencoded`.
+Domyślnym sposobem przesyłania danych w k6 jest zakodowanie ich jako `application/x-www-form-urlencoded`. Ten typ danych będzie nam potrzebny do symulowania wysyłania danych poprzez standardowy formularz na stronie www. W rzeczywistości dane zostaną przesłane w formacie `key1=value1&key2=value2`, uwaględniając odpowiednie kodowanie znaków specjalnych. Poniższy przykład pokazuje, jak przesłać dane w tym formacie.
 
 ```javascript
 import http from 'k6/http';
@@ -89,6 +70,27 @@ export default function () {
     grant_type: 'xyz',
     profile_id: 'xyz',
   });
+}
+```
+
+Pozostałe parametry zapytań możesz poznać, odwiedzając stronę [https://grafana.com/docs/k6/latest/javascript-api/k6-http/params/](https://grafana.com/docs/k6/latest/javascript-api/k6-http/params/).
+
+## Obsługa często spotykanych typów danych
+
+Mimo że w większości przypadków przesyłamy dane w formacie JSON, czasami będziemy musieli obsłużyć inne typy danych. W tej sekcji omówimy najczęściej spotykane z nich.
+
+### applicartion/json
+
+ Jeśli chcemy przesłać obiekt JSON, będziemy musieli go przekonwertować na jego tekstową reprezentację. W JavaScript możemy to zrobić za pomocą funkcji `JSON.stringify()`. Wynikowy tekst załączamy do funkcji wysyłającej zapytanie. Musimy pamiętać też o dodaniu informacji o typie przesyłanych danych. Używamy do tego nagłówka `Content-Type`, który dla danych JSON ustawiamy na wartość `application/json`. Nagłówki oraz inne parametry zapytania dodajemy jako ostatni argument funkcji.
+
+```javascript
+import http from 'k6/http';
+
+export default function () {
+  const data = { title: 'foo', body: 'bar', userId: 1 };
+  const payload = JSON.stringify(data);
+  const params = { headers: { 'Content-Type': 'application/json' } };
+  const res = http.post('https://httpbin.org/post', payload, params);
 }
 ```
 
@@ -172,6 +174,9 @@ check(res, {
   'status jest 200': (r) => r.status === 200,
   'body zawiera userId': (r) => JSON.parse(r.body).userId !== undefined,
   'czas odpowiedzi < 200ms': (r) => r.timings.duration < 200,
+  'sprawdź tekst na stronie: (r) =>
+      r.body.includes('Oczwkiwana treść'),
+  
 });
 ```
 
@@ -191,7 +196,13 @@ Zamiast analizować problemy w terminalu, można przekierować logowanie do plik
 k6 run --log-output=file=./k6.log script.js
 ```
 
-Możemy również zmienić format logów na `json` lub `raw`. Możemy również włączyć opcje logowania na poziomie protokołu HTTP następującą opcją:
+Możemy również zmienić format logów na `json` lub `raw`. 
+
+```
+k6 run --log-output=file=./k6.log --log-format=raw script.js
+```
+
+Możemy również włączyć opcje logowania na poziomie protokołu HTTP następującą opcją:
 
 ```bash
 k6 run --http-debug=full script.js

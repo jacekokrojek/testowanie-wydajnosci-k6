@@ -25,4 +25,25 @@ Kolejnym krokiem będzie wykorzystanie go to konwercji. Robimy to poleceniem pon
 har-to-k6 sample.har -o sample.js
 ```
 
+## Przekierowania w nagranym skrypcie
+
+Część zapytań kończy się przekierowaniem: serwer odpowiada statusem `301`, `302` lub `303` i nagłówkiem `Location`, a przeglądarka automatycznie wysyła kolejne zapytanie na wskazany adres. Typowe przykłady to wejście na adres sklepu bez wersji językowej (przekierowanie np. na `/fr/`) albo wysłanie formularza logowania (przekierowanie na stronę konta).
+
+Plik HAR zawiera każde zapytanie, które wysłała przeglądarka, a więc również te wykonane w wyniku przekierowania. `har-to-k6` zapisuje je w skrypcie jako osobne wywołania:
+
+```javascript
+// Skrypt po konwersji
+response = http.get(`${BASE_URL}/`);    // serwer odpowiada 302 -> /fr/
+response = http.get(`${BASE_URL}/fr/`); // zapytanie wykonane przez przeglądarkę po przekierowaniu
+```
+
+k6, podobnie jak przeglądarka, domyślnie samo podąża za przekierowaniami (do 10, opcja `maxRedirects`). Pierwsze wywołanie pobierze więc już stronę `/fr/`, a drugie pobierze ją ponownie. Taki skrypt wysyła więcej zapytań niż rzeczywisty użytkownik i zawyża obciążenie wybranych stron. Zapytania wynikające z przekierowań trzeba usunąć ze skryptu:
+
+```javascript
+// Skrypt po poprawce
+response = http.get(`${BASE_URL}/`);    // k6 samo wykona przekierowanie na /fr/
+```
+
+Aby je znaleźć, sprawdź w pliku HAR lub w zakładce sieć przeglądarki, które zapytania zwróciły status `3xx`. Zapytanie wykonane bezpośrednio po nim na adres z nagłówka `Location` jest do usunięcia. Po poprawce zwróć uwagę na checki: po przekierowaniu `response.status` i `response.url` opisują już ostatnią odpowiedź, więc oczekiwany status to `200`, a nie `302`.
+
 Więcej na ten temat przeczytasz pod linkiem https://grafana.com/docs/k6/latest/using-k6/test-authoring/create-tests-from-recordings

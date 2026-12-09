@@ -12,7 +12,7 @@ export const options = {
 };
 
 export default function () {
-  const res = http.get('https://52.59.132.57/resources/8kf24/login/keycloak.v2/img/keycloak-logo-text.svg');
+  const res = http.get('https://52.59.132.57:8001/img/logo.png');
   check(res, { 'status is 200': (r) => r.status === 200 });
   myTrend.add(res.timings.duration);
   sleep(5);

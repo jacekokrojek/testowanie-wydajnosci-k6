@@ -1,7 +1,7 @@
 import http from 'k6/http';
 import { check } from 'k6';
 import { authorize } from './122-zapytania-zadania.js';
-import { getUsers } from './132-autoryzacja-rozwiazania.js';
+import { getUsers } from './132-autoryzacja-zadania.js';
 
 export const options = {
   vus: 3,
