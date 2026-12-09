@@ -14,11 +14,11 @@ Uruchomisz prosty test i ocenisz powtarzalność czasów odpowiedzi przed testow
 
 ### Dane wejściowe
 
-Plik `keycloak-logo-text.svg` dostępny na stronie Keycloak. Jego adres znajdź w przeglądarce; ścieżka może zależeć od wersji i motywu aplikacji.
+Plik `/img/logo.png` dostępny na stronie PrestaShop. Jego adres znajdź w przeglądarce; ścieżka może zależeć od wersji i motywu aplikacji.
 
 ### Do wykonania
 
-1. Otwórz stronę Keycloak. Jeśli środowisko szkoleniowe korzysta z samopodpisanego certyfikatu, skonfiguruj odpowiednio dostęp do środowiska. Akceptacja certyfikatu w przeglądarce nie zmienia ustawień k6.
+1. Otwórz stronę PrestaShop. Jeśli środowisko szkoleniowe korzysta z samopodpisanego certyfikatu, skonfiguruj odpowiednio dostęp do środowiska. Akceptacja certyfikatu w przeglądarce nie zmienia ustawień k6.
 2. W narzędziach deweloperskich otwórz zakładkę sieciową, przeładuj stronę i znajdź plik logo. Zapisz pełny URL. Jeśli tego pliku nie ma, wybierz z prowadzącym inny mały zasób statyczny.
 3. Utwórz skrypt poleceniem `k6 new` i zmodyfikuj go tak, aby pobierał plik żądaniem GET.
 4. Dodaj `check` sprawdzający status `200`. Po każdym żądaniu odczekaj 5 sekund.
@@ -27,7 +27,7 @@ Plik `keycloak-logo-text.svg` dostępny na stronie Keycloak. Jego adres znajdź 
 
 ### Kryteria ukończenia
 
-- Skrypt pobiera wskazany plik i wykonuje pauzę po każdym żądaniu.
+- Skrypt pobiera wskazany plik i wykonuje pauzę 5 sekund po każdym żądaniu.
 - Test używa jednego VU i ma czas trwania ustawiony na 5 minut.
 - Masz zapisane wyniki oraz krótką ocenę stabilności. Jeśli pojawiły się błędy, potrafisz wskazać je w wynikach.
 
