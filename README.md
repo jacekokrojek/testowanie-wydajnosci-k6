@@ -1,36 +1,43 @@
-# Testowania wydajnosci z Grafana k6
+# Testowanie wydajności z Grafana k6
 
-W repozytorium znajdziesz materiały, które pomogą Ci rozpocząć pracę z narzędziem Grafana k6. W kolejnych częściach poznasz krok po kroku jak wykorzystać k6 do testowania aplikacji webowych. Dowiesz się między innymi, jak efektywnie modularizować skrypty, zarządzać autoryzacją, oraz jak symulować różnorodne profile użytkowników. W drugiej części instrukcji rozwiniemy umiejętności o bardziej zaawansowane techniki, takie jak obsługa formatów XML, nagrywanie sesji użytkowników oraz integracja k6 z popularnymi narzędziami deweloperskimi, a także uruchamianie testów w środowisku Docker i rozproszenie ich na wiele instancji.
+W repozytorium znajdziesz materiały, które pomogą Ci rozpocząć pracę z narzędziem Grafana k6. W pierwszej części poznasz krok po kroku, jak wykorzystać k6 do testowania aplikacji webowych: wysyłanie zapytań, parametryzację danych, nagrywanie scenariuszy, pracę z HTML, modularyzację skryptów i raportowanie wyników. W drugiej części skupimy się na testowaniu API: autoryzacji, monitorowaniu logów w Grafana Loki, modelowaniu obciążenia, a także uruchamianiu testów w środowisku Docker i rozpraszaniu ich na wiele instancji.
 
 ## Przygotowanie
 
-Przed warsztatem zapoznaj się z [instrukcją](./A-installation-and-verification.md) zawierającą informacje o wymaganym oprogramowaniu oraz połączeniach. Zachęcam też do zapoznania się z [podstawami języka JavaScript](./B-podstawy-JS.md) oraz [podstawami HTTP](./E-http.md), które pomogą w zrozumieniu materiału oraz pisaniu własnych testów. Jeśli planujesz budowanie rozproszonego środowiska do testów zapoznaj się też z podstawami pracy w z [Docker](/C-podstawy-docker.md) i w [środowisku k8s](./D-podstawy-k8s.md). 
+Przed warsztatem zapoznaj się z [instrukcją](./A-installation-and-verification.md) zawierającą informacje o wymaganym oprogramowaniu oraz połączeniach. Zachęcam też do zapoznania się z [podstawami języka JavaScript](./B-podstawy-JS.md) oraz [podstawami HTTP](./E-http.md), które pomogą w zrozumieniu materiału oraz pisaniu własnych testów. Jeśli planujesz budowanie rozproszonego środowiska do testów, zapoznaj się też z podstawami pracy z [Docker](./C-podstawy-docker.md) i w [środowisku k8s](./D-podstawy-k8s.md).
 
 ## Agenda
 
-### Część 1
-* [Wprowadzenie do k6](part-1/110-wprowadzenie.md)
-* [Cykl życia testu](part-1/113-cykl-zycia-testu.md)
-* [Monitoring z Loki](part-1/115-monitoring-loki.md)
-* [Zapytania i odpowiedzi HTTP](part-1/120-zapytania.md)
-* [Autoryzacja](part-1/130-autoryzacja.md)
-* [Dane testowe](part-1/140-dane-testowe.md)
-* [Modularyzacja skryptów](part-1/150-modularyzacja.md)
-* [Modelowanie obciążenia](part-1/160-modelowanie-obciazenia.md)
-* [Praca z treścią HTML](part-1/170-html.md)
-* [Raportowanie](part-1/190-raportowanie.md)
+### Część 1 – testowanie aplikacji webowych
 
-### Część 2
-* [Prezentacja wyników testów](part-2/280-result-output.md)
-* [Praca z XML](part-2/210-xml.md)
-* [Nagrywanie zapytań i konwersja HAR do skryptu k6](part-2/220-nagrywanie-zapytan.md)
-* [Praca z k6 Studio](part-2/230-k6-studio.md)
-* [Testy z wykorzystaniem przeglądarki](part-2/240-k6-browser.md)
+* [Wprowadzenie do k6](part-1/110-wprowadzenie.md) – [zadania](part-1/111-wprowadzenie-zadania.md)
+* [Cykl życia testu](part-1/113-cykl-zycia-testu.md)
+* [Raportowanie wyników](part-1/115-raportowanie.md) – [zadania](part-1/116-raportowanie-zadania.md), [skrypt testu schodkowego](part-1/117-raport-schodkowy.js)
+* [Zapytania i odpowiedzi HTTP](part-1/120-zapytania.md) – [zadania](part-1/121-zapytania-zadania.md)
+* [Dane testowe](part-1/140-dane-testowe.md) – [zadania](part-1/141-dane-testowe-zadania.md)
+* [Nagrywanie zapytań i konwersja HAR do skryptu k6](part-1/150-nagrywanie-zapytan.md) – [zadania](part-1/151-nagrywanie-zapytań-zadania.md)
+* [Tagowanie i grupowanie](part-1/155-tagowanie-i-grupowanie.md)
+* [Praca z treścią HTML](part-1/160-html.md) – zadania: [sklep](part-1/162-html-sklep-zadania.md), [logowanie Keycloak](part-1/161-html-zadania.md)
+* [Modularyzacja skryptów](part-1/170-modularyzacja.md) – [zadania](part-1/171-modularyzacja-zadania.md), [szablon rozwiązania](part-1/172-modularyzacja-szablon/)
+* [Modelowanie obciążenia](part-1/180-modelowanie-obciazenia.md)
+* [Praca z k6 Studio](part-1/190-k6-studio.md) – [zadania](part-1/191-k6-studio-zadania.md)
+* [Progi, własne metryki i monitoring](part-1/197-raportowanie-progi-i-monitoring.md) – [zadania](part-1/198-raportowanie-progi-i-monitoring-zadania.md)
+* [Praca z XML](part-1/210-xml.md) – [zadania](part-1/211-xml-zadania.md)
+* [Testy z wykorzystaniem przeglądarki](part-1/240-k6-browser.md)
+
+### Część 2 – testowanie API
+
+* [Powtórzenie](part-2/200-wprowadzenie-zadania.md)
+* [Monitoring z Grafana Loki](part-2/210-monitoring-loki.md) – [zadania](part-2/211-monitoring-loki-zadania.md)
+* Zapytania HTTP do API (teoria: [Zapytania i odpowiedzi HTTP](part-1/120-zapytania.md)) – [zadania](part-2/221-zapytania-zadania.md)
+* [Autoryzacja](part-2/230-autoryzacja.md) – zadania: [client credentials](part-2/231-autoryzacja-zadania.md), [Authorization Code Flow](part-2/233-autoryzacja-code-flow-zadania.md), [potwierdzenie maila](part-2/235-autoryzacja-email-zadania.md)
+* Dane testowe w API (teoria: [Dane testowe](part-1/140-dane-testowe.md)) – [zadania](part-2/241-dane-testowe-zadania.md)
 * [Docker i k6](part-2/250-running-in-docker.md)
 * [Budowanie rozproszonego środowiska do testów](part-2/260-distributed-testing.md)
-* [Grupowanie i tagowanie](part-2/270-tagowanie-i-grupowanie.md)
+* Modelowanie obciążenia API (teoria: [Modelowanie obciążenia](part-1/180-modelowanie-obciazenia.md)) – [zadania](part-2/261-modelowanie-obciazenia-zadania.md)
+* Modularyzacja i klient API (teoria: [Modularyzacja skryptów](part-1/170-modularyzacja.md)) – [zadania](part-2/271-modularyzacja-zadania.md)
+* [Metryki i ich analiza](part-2/280-result-output.md)
+* [k6 Agent – przygotowanie testów z pomocą AI](part-2/285-k6-agent.md)
 * [Thresholds](part-2/290-tresholds.md)
-* [Biblioteki i inne możliwości k6]()
 
-Jeśli czujesz niedosyt zachęcam Cię do odwiedzenia repozytorium [Awsome k6](https://github.com/grafana/awesome-k6)
-
+Jeśli czujesz niedosyt, zachęcam Cię do odwiedzenia repozytorium [Awesome k6](https://github.com/grafana/awesome-k6).
