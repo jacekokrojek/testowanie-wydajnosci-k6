@@ -94,6 +94,8 @@ Najważniejsze etapy pipeline'u, które możemy doczepiać do selektora:
 - `| status="429"` – filtr po wyciągniętym polu.
 - `| line_format` \`{{.request_uri}}\` – nadpisuje treść linii wybraną wartością pola (przydatne do dalszego przetwarzania).
 - `| regexp` – wyciąga fragmenty linii do nowych etykiet za pomocą wyrażenia regularnego.
+- `| request_path !~ `/(themes|modules|img|js|css)/.*` ` - ścieżki z zasobami statycznymi (grafika, JS, CSS) nie są interesujące przy analizie API, więc je odfiltrowujemy. W LogQL `!~` oznacza *nie pasuje do regexa*.
+- `| request_path !~ `(?i).*\.(woff2?|ttf|eot|svg|js|css|png|jpe?g|gif|webp|ico|map)`` - odfiltrowujemy pliki statyczne po wybranych rozszerzeniach (ignoruje też duże litery w rozszerzeniu, np. `.JPG`).
 - `| unwrap <pole>` – zamienia wartość pola (liczbę) na próbkę metryki, wymagane do funkcji typu `avg_over_time`.
 
 Zbudujmy przykład krok po kroku, dodając po jednym elemencie na raz. Dodajemy `| json`, żeby rozbić każdą linię (będącą JSON-em) na pola. Wynik nadal jest listą linii logów, ale teraz każda z nich ma "doczepione" pola takie jak `status` czy `request_uri`, po których można dalej filtrować:
@@ -159,7 +161,7 @@ W wyniku dostaniesz dwie linie obok siebie. W nginx widać `request_time` i `ups
 Powyższe zapytanie liczy tylko żądania `429`. Gdybyśmy chcieli zobaczyć **wszystkie** statusy naraz, każdy jako osobna linia na wykresie, usuwamy filtr `status="429"` i zamiast niego grupujemy wynik funkcją `sum by (status)` – dla każdej napotkanej wartości pola `status` policzy ona osobną sumę:
 
 ```logql
-sum by (status) (count_over_time({container="nginx"} | json [$__interval]))
+sum (count_over_time({container="nginx"} | json | __error__="" [$__interval])) by (status)
 ```
 
 To dokładnie zapytanie z panelu "Liczba requestów wg kodu odpowiedzi" w naszym dashboardzie.
@@ -167,11 +169,10 @@ To dokładnie zapytanie z panelu "Liczba requestów wg kodu odpowiedzi" w naszym
 Oprócz zliczania linii możemy też **uśredniać wartość liczbową** wyciągniętą z pola JSON – np. czas trwania żądania (`request_time`). Do tego służy `| unwrap`, które zamienia wartość pola na próbkę metryki, oraz `avg_over_time`, które liczy jej średnią w oknie czasowym:
 
 ```logql
-avg by (status) (
-  avg_over_time(
-    {container="nginx"} | json | __error__="" | unwrap request_time [$__interval]
-  )
-)
+avg_over_time(
+  {container="nginx"} | json | __error__="" | unwrap request_time [$__interval]
+) by (status) 
+
 ```
 
 `__error__=""` odfiltrowuje linie, których nie udało się sparsować jako JSON – bez tego `unwrap` mógłby natrafić na pole, którego w ogóle nie ma. Ciekawa obserwacja: żądania zakończone `429` powinny mieć znacznie **niższy** średni `request_time` niż `200` – są odrzucane przez `limit_req` w Nginx, zanim w ogóle trafią do Keycloaka.

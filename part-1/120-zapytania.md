@@ -202,9 +202,4 @@ Możemy również zmienić format logów na `json` lub `raw`.
 k6 run --log-output=file=./k6.log --log-format=raw script.js
 ```
 
-Możemy również włączyć opcje logowania na poziomie protokołu HTTP następującą opcją:
-
-```bash
-k6 run --http-debug=full script.js
-```
 

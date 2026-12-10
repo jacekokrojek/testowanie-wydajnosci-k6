@@ -1,6 +1,12 @@
 # Parsowanie HTML, losowy produkt i wyszukiwanie - zadania
 
-## Wejście na losowy produkt ze strony głównej (zadanie wspólne)
+## 1. Wejście do kategorii (zadanie wspólne)
+
+1. Pobierz stronę główną sklepu `http://<adres-sklepu>:8001/fr/`.
+2. W narzędziach deweloperskich przeglądarki znajdź element z linkiem do kategorii i dodaj krok symulujący wejście do kategorii. 
+3. W narzędziach deweloperskich przeglądarki znajdź element z linkiem do podkategorii i dodaj krok symulujący wejście do kategorii. 
+
+## 1. Wejście na losowy produkt ze strony głównej (zadanie Samodzielne)
 
 Zamiast brać ścieżkę produktu z pliku `sitemap.csv`, odczytamy linki do produktów z HTML strony głównej.
 
@@ -14,18 +20,6 @@ Do analizy:
 
 - Czym różni się losowanie produktów ze strony głównej od losowania z pliku `sitemap.csv`? Które produkty nigdy nie zostaną wylosowane?
 
-## Wyszukiwanie produktu (zadanie samodzielne)
-
-1. Wyszukaj w przeglądarce dowolny produkt, np. `mug`, i w zakładce sieć sprawdź, jakie zapytanie wysyła wyszukiwarka i z jakimi parametrami.
-2. Przygotuj w skrypcie tablicę kilku fraz, w tym jednej, dla której sklep nie zwraca żadnych wyników.
-3. W każdej iteracji wylosuj frazę i wyślij zapytanie wyszukiwania.
-4. Odczytaj z odpowiedzi listę znalezionych produktów. Jeśli lista nie jest pusta, wejdź na losowy produkt z wyników.
-5. Dodaj `check` sprawdzające status odpowiedzi i to, że strona produktu zawiera nazwę wybranego produktu.
-
-Do analizy:
-
-- Czy wyszukiwanie bez wyników trwa tyle samo co wyszukiwanie z wynikami?
-- Czy status `200` wystarczy, aby uznać wyszukiwanie za udane?
 
 ## Tagowanie i grupowanie (zadanie samodzielne)
 

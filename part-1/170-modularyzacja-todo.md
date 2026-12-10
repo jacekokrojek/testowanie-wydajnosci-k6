@@ -77,44 +77,6 @@ class UsersApiClient {
 }
 ```
 
-## Generowanie kodu klienta API
-
-Popularnym sposobem specyfikacji API jest standard OpenAPI. Jeśli testowana przez Ciebie usługa posiada tego typu specyfikację, możesz wygenerować klienta API automatycznie, korzystając z narzędzia [OpenAPI-to-k6](https://github.com/grafana/openapi-to-k6/). 
-
-Do instalacji wykorzystaj komendę:
-
-```
-npm install -g @grafana/openapi-to-k6
-```
-
-Generowanie do wygenerowania kodu wykorzystaj polecenie
-
-```
-openapi-to-k6 open-api.json ./open-api --include-sample-script
-```
-
-Z wygenerowanego kodu możesz skorzystać jak pokazuje to poniższy przykład.
-
-```javascript
-import { UsersClient } from './users.ts';
-
-const baseUrl = 'https://<IP>/';
-
-export default function () {
-  const token = 'TOKEN';
-  const realm = 'sample-app';
-
-  const commonRequestParameters = {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  };
-
-  const usersClient = new UsersClient({ baseUrl, commonRequestParameters });
-  const getAdminRealmsRealmUsersResponseData = usersClient.getAdminRealmsRealmUsers(realm);
-}
-```
-
 ## Modularyzacja scenariuszy
 
 Dotychczas dzieliliśmy na pliki pojedyncze funkcje wywołujące API. Ten sam problem pojawia się na wyższym poziomie, gdy test ma **wiele scenariuszy** (`options.scenarios`) — np. osobny scenariusz logowania, osobny pobierania listy użytkowników, osobny sprawdzający role i grupy. Trzymanie wszystkich w jednym pliku szybko robi się nieczytelne, a do tego często chcemy móc uruchomić **jeden konkretny scenariusz osobno** — np. żeby szybko zdebugować sam login, bez odpalania całego testu.

@@ -14,12 +14,24 @@ Plik `sitemap.csv` zawiera kolumnę `url_path` ze ścieżkami stron produktów, 
 
 ---
 
-## 2. Wykonaj benchmark wykorzystując prosty scenariusz
+## 2. Wyszukiwanie na podstawie linków
+
+**Opis zadania:**
+
+* Przygotuj zapytanie GET, którego parametrem będzie ścieżka wybranego produktu.
+* Pobierz parametr z pliku sitemap.csv, podziel parametr po znakach "-" i wykorzystaj go w zapytaniu.
+
+**Kontekst:**
+Możesz wykorzystać link produktu do wyszukiwania przygotowania fraz do wyszukiwania w sklepie. Podziel parametr po znakach "-" i wykorzystaj jeden z elementówjako słowo kluczowe do wyszukiwania (np. `split('-')[1]` pobierze z `1-hummingbird-printed-t-shirt.html` frazę `hummingbird`). Dodaj `check` sprawdzający status `200` i to, że strona zawiera nazwę produktu. Po poprawnym wywołaniu serwer zwraca status 200 i stronę HTML z wynikami wyszukiwania.
+
+---
+
+## 3. Wykonaj benchmark wykorzystując prosty scenariusz
 
 **Opis zadania:**
 
 * Przygotuj scenariusz: wejście na stronę główną, a następnie na stronę losowego produktu z pliku `sitemap.csv`.
-* Uruchom test z 1 VU przez 2 minuty, z pauzą 1 sekundy po każdym kroku.
+* Uruchom test z 1 VU przez 2 minuty.
 * Zapisz medianę, p95 i maksymalny czas odpowiedzi osobno dla strony głównej i dla stron produktów.
 
 **Kontekst:**
