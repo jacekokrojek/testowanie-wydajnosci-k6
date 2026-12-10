@@ -72,13 +72,17 @@ k6 run skrypt.js
 
 Po uruchomieniu zobaczymy na konsoli statystyki z wykonanego testu. W przypadku uruchomienia skryptu omówionego powyżej 10 wirtualnych użytkowników (VUs) będzie wysyłać zapytanie testu przez 30 sekund. Jeśli w skrypcie nie zdefiniujemy opcji `options`, k6 domyślnie uruchomi 1 VU przez 10 sekund.
 
-W przypadku testów, które mają być uruchamiane tylko raz, bez powtarzania scenariusza wg definicji `vus`/`duration`, przydatna jest flaga `--once`:
+Jeśli wprowadzamy zmiany w skrypcie i chcemy uruchomić test tylko raz, przydatna jest flaga `--once`:
 
 ```bash
 k6 run --once skrypt.js
 ```
 
-Działa to dobrze np. do szybkich smok testów, sprawdzania poprawności skryptu lub uruchamiania jednorazowej weryfikacji endpointu.
+Możemy również włączyć logowania na poziomie protokołu HTTP jak poniżej:
+
+```bash
+k6 run --http-debug=full script.js
+```
 
 ---
 ### Opcje uruchamiania testów
@@ -153,5 +157,7 @@ set "K6_WEB_DASHBOARD=true" && set "K6_WEB_DASHBOARD_EXPORT=html-report.html" &&
 ```
 
 Więcej na ten temat pod linkiem: https://grafana.com/docs/k6/latest/results-output/web-dashboard/
+
+
 
 
